@@ -1,0 +1,42 @@
+[project]
+name = "toppgene-mcp-server"
+version = "0.1.0"
+description = "Model Context Protocol server that exposes ToppGene Suite enrichment analysis tools."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.9.1",
+    "httpx>=0.24.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+agent = [
+    "python-dotenv>=1.0.0",
+    "langchain-openai>=0.1.14",
+    "langchain-mcp-adapters>=0.1.0",
+    "langchain-core>=0.1.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+toppgene-mcp = "toppgene_mcp:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["toppgene_mcp", "toppgene_agent"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
